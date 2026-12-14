@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Bluship Media Group | School Portal</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="landing-page">
+    <div class="welcome-shell">
+      <header class="welcome-header">
+        <a class="welcome-brand" href="index.html">
+          <img src="logo.svg" alt="" />
+          <span>Bluship Media Group</span>
+        </a>
+        <span class="welcome-label">School Portal</span>
+      </header>
+
+      <main class="welcome-main">
+        <section
+          id="role-dialog"
+          class="role-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="role-title"
+          hidden
+        >
+          <div class="role-heading">
+            <span class="role-eyebrow">Portal access</span>
+            <h1 id="role-title" tabindex="-1">Choose your role</h1>
+            <p>Select your role to continue to the school portal.</p>
+          </div>
+
+          <div class="role-grid">
+            <article class="role-card">
+              <span class="role-number">01 / PORTAL</span>
+              <h2>TEACHER</h2>
+              <p>Manage your classes, subjects, scores, and assessments.</p>
+              <a class="role-login" href="teacher-login.html">LOGIN</a>
+            </article>
+            <article class="role-card">
+              <span class="role-number">02 / PORTAL</span>
+              <h2>STUDENT</h2>
+              <p>View your results, academic records, and CBT assessments.</p>
+              <a class="role-login" href="student-login.html">LOGIN</a>
+            </article>
+            <article class="role-card">
+              <span class="role-number">03 / PORTAL</span>
+              <h2>ADMIN</h2>
+              <p>Manage school records, academic activity, and portal settings.</p>
+              <a class="role-login" href="admin-login.html">LOGIN</a>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="welcome-footer">
+        &copy; 2026 Bluship Media Group. All rights reserved.
+      </footer>
+    </div>
+
+    <div id="brand-splash" class="brand-splash" aria-label="Bluship Media Group">
+      <div class="splash-card">
+        <img src="logo-white.svg" alt="" />
+        <strong id="splash-title" class="splash-title" aria-hidden="true"></strong>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

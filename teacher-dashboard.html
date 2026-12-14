@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="teacher-dashboard">
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand"><img class="brand-logo" src="logo-white.svg" alt="" /><span>Teacher</span></div>
+          <button class="btn btn-secondary" type="button" data-mobile-menu>☰</button>
+        </div>
+        <nav>
+          <a class="active" href="teacher-dashboard.html">Dashboard</a>
+          <a href="teacher-subjects.html">My Subjects</a>
+          <a href="teacher-students.html">My Students</a>
+          <a href="teacher-enter-scores.html">Enter Scores</a>
+          <a href="teacher-results.html">Academic Results</a>
+          <a href="teacher-cbt-questions.html">CBT Questions</a>
+          <a href="index.html" onclick="logout()">Logout</a>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <h1 class="page-title">Teacher Portal</h1>
+          <div class="topbar-actions">
+            <img id="teacherDashboardPhoto" class="teacher-dashboard-photo" alt="" hidden />
+            <span class="school-name-label" data-school-name>School Name</span>
+            <span class="user-chip" id="teacherWelcome">Teacher</span>
+            <button class="btn btn-secondary" type="button" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="card smart-actions-card" aria-labelledby="teacherSmartActionsTitle">
+            <div class="card-header">
+              <div><h3 id="teacherSmartActionsTitle">Smart next steps</h3><p>Automatic reminders based on your assigned classes and subjects.</p></div>
+              <span class="smart-actions-badge">Updated from portal data</span>
+            </div>
+            <div id="teacherSmartActions" class="smart-actions-list" aria-live="polite"></div>
+          </section>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="small-label">My Classes</div>
+              <h3 id="teacherClassCount">0</h3>
+            </div>
+            <div class="stat-card">
+              <div class="small-label">My Subjects</div>
+              <h3 id="teacherSubjectCount">0</h3>
+            </div>
+            <div class="stat-card">
+              <div class="small-label">Students</div>
+              <h3 id="teacherStudentCount">0</h3>
+            </div>
+            <div class="stat-card">
+              <div class="small-label">CBT Tests</div>
+              <h3 id="teacherCbtCount">0</h3>
+            </div>
+          </div>
+
+          <section class="card">
+            <div class="card-header">
+              <h3>My Subjects</h3>
+            </div>
+            <ul id="teacherSubjectList" class="list"></ul>
+          </section>
+          <section class="card" id="teacherClassesCard" style="margin-top: 1rem;">
+            <div class="card-header">
+              <h3>My Classes</h3>
+            </div>
+            <ul id="teacherClassList" class="list"></ul>
+          </section>
+
+          <section class="dashboard-grid teacher-dashboard-grid">
+            <div class="card">
+              <div class="card-header"><h3>Quick Actions</h3></div>
+              <div class="quick-grid dashboard-quick-grid">
+                <a class="quick-action" href="teacher-enter-scores.html"><strong>Enter</strong><span>Scores</span></a>
+                <a class="quick-action" href="teacher-results.html"><strong>Review</strong><span>Results</span></a>
+                <a class="quick-action" href="teacher-students.html"><strong>View</strong><span>Students</span></a>
+                <a class="quick-action" href="teacher-cbt-questions.html"><strong>Manage</strong><span>CBT Questions</span></a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Teaching Summary</h3></div>
+              <div class="list">
+                <div class="list-item"><span>Academic Results Entered</span><strong id="teacherResultCount">0</strong></div>
+                <div class="list-item"><span>Active Students</span><strong id="teacherActiveStudentCount">0</strong></div>
+                <div class="list-item"><span>Active CBT Tests</span><strong id="teacherActiveCbtCount">0</strong></div>
+                <div class="list-item"><span>Current Session</span><strong id="teacherCurrentSession">Not set</strong></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-grid">
+            <div class="table-card">
+              <div class="card-header"><h3>Class Workload</h3><a class="text-link" href="teacher-students.html">View students</a></div>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>Class</th><th>Students</th><th>CBT Tests</th></tr></thead>
+                  <tbody id="teacherClassWorkload"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Recent CBT Completions</h3></div>
+              <div id="teacherRecentCbt" class="list"></div>
+            </div>
+          </section>
+
+          <nav class="mobile-dashboard-nav" aria-label="Mobile navigation">
+            <a class="active" href="teacher-dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
+            <a href="teacher-students.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/></svg><span>Students</span></a>
+            <a href="teacher-profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>Teachers</span></a>
+            <a href="teacher-dashboard.html#teacherClassesCard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M8 21v-7h8v7"/></svg><span>Classes</span></a>
+          </nav>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-sync.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
